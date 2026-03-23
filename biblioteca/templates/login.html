@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html >
+<head >
+<title > Lista Libri </title >
+</head>
+<body>
+
+{% extends 'base.html' %} 
+{%block content%}
+
+<h1>Login</h1>
+
+<form method= "post">
+    {% csrf_token %}
+    {{form.as_p}}
+    <button>Entra</button>
+</form>
+{%endblock%}
+</body >
+</html>

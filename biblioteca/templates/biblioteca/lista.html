@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html >
+<head >
+<title > Lista Libri </title >
+</head>
+<body>
+
+{% extends 'base.html' %} {# Eredita layout #}
+
+{%block content%}
+
+<h1>I nostri libri</h1>
+<a href="{% url 'aggiungi' %}"> Aggiungi Libro </a>
+
+<ul>
+{%for libro in libri%}
+<li >
+{{ libro.titolo }} - {{ libro.autore }} 
+        
+        <a href="{% url 'dettaglio' id=libro.id %}">[Vedi]</a>
+        <a href="{% url 'modifica' id=libro.id %}">[Modifica]</a>
+        <a href="{% url 'elimina' id=libro.id %}" onclick="return confirm('Sicuro di voler eliminare?')">[Elimina]</a>
+
+</li>
+{% empty %}
+<li>Nessun libro disponibile </li> {# Fallback #}
+{%endfor%}
+</ul>
+{%endblock%}
+</body >
+</html>

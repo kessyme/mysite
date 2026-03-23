@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html >
+<head >
+<title > Lista Libri </title >
+</head>
+<body>
+
+{% extends 'base.html' %} {# Eredita layout #}
+
+{%block content%}
+
+<h1>Aggiungi Libro</h1>
+
+<form method= "post">
+    {% csrf_token %}
+<label>Titolo: <input name="titolo"></label>
+<label>Autore: <input name="autore"></label>
+<label>Anno: <input type= "number" name="anno"></label>
+<label>Genere: <input name="genere"></label>
+<button>Aggiungi</button>
+</form>
+{% endblock %}
+</body >
+</html>
